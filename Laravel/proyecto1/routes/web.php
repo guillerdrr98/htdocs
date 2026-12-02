@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -45,3 +46,22 @@ Route::get('user4/{id}/{name}', function($id, $name)
     return 'ID: '.$id.', Name: '.$name;
 })
 ->where(array('id' => '[0-9]+', 'name' => '[A-Za-z]+'));
+
+Route::get('operacion/{num1}/{num2}/{operador}', function($num1, $num2, $operador)
+{
+    return view('vistaoperacion', array('num1' => $num1, 'num2' => $num2, 'operador' => $operador));
+});
+
+Route::get('operacionForm', function()
+{
+    return view('operacionform');
+});
+
+Route::post('resultado', function(Request $request)
+{
+    $num1 = $request -> input('num1');
+    $num2 = $request -> input('num2');
+    $operador = $request -> input('operador');
+    return view('vistaoperacion', array('num1' => $num1, 'num2' => $num2, 'operador' => $operador));
+})
+->name('resultado');
