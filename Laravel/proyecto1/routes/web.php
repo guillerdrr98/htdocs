@@ -65,3 +65,15 @@ Route::post('resultado', function(Request $request)
     return view('vistaoperacion', array('num1' => $num1, 'num2' => $num2, 'operador' => $operador));
 })
 ->name('resultado');
+
+Route::get('binarioForm', function()
+{
+    return view('decimalbinarioform');
+});
+
+Route::post('binario', function(Request $request)
+{
+    $num = $request -> input('num');
+    return view('vistabinario', array('num' => $num));
+})
+->name('binario');
