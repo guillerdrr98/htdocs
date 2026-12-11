@@ -9,7 +9,7 @@
 
             if ($actual < 0) {
                 $esNegativo = true;
-                $actual = -$actual;
+                $actual = $actual*(-1);
             }
 
             $binario = "";
