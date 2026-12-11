@@ -1,7 +1,4 @@
 <?php
-    // Asegúrate de que $num sea entero antes de operar
-    $num = (int) $num;
-
     if ($num === 0) {
         echo "0";
         return;
