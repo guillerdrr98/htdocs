@@ -52,3 +52,38 @@ function obtenerRetoAleatorio(mysqli $con): ?array
 
     return $reto ?: null;
 }
+
+function registrarResultado(mysqli $con, string $login, int $deltaPuntos, int $intentos): bool
+{
+    $stmt = mysqli_prepare(
+        $con,
+        'UPDATE usuarios SET puntos = puntos + ?, intentos_totales = intentos_totales + ? WHERE login = ?'
+    );
+
+    if(!$stmt){
+        return false;
+    }
+
+    mysqli_stmt_bind_param($stmt, 'iis', $deltaPuntos, $intentos, $login);
+    $ok = mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+
+    return $ok;
+}
+
+function obtenerClasificacion(mysqli $con): array
+{
+    $sql = 'SELECT login, nombre, puntos, intentos_totales FROM usuarios ORDER BY puntos DESC, nombre ASC';
+    $resultado = mysqli_query($con, $sql);
+    if(!$resultado){
+        return [];
+    }
+
+    $filas = [];
+    while ($fila = mysqli_fetch_assoc($resultado)){
+        $filas[] = $fila;
+    }
+
+    mysqli_free_result($resultado);
+    return $filas;
+}
