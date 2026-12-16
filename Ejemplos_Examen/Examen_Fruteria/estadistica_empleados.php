@@ -43,7 +43,7 @@
         (Turno: <?= htmlspecialchars($turnoActual, ENT_QUOTES, 'UTF-8') ?>)
     </p>
 
-    <table>
+    <table style="border: 1px solid black;">
         <thead>
             <tr>
                 <th>ID</th>
