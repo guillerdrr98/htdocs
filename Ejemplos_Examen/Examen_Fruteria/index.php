@@ -47,7 +47,7 @@
     <form method="post" action="">
         <p>
             <label for="usuario">Usuario:</label>
-            <input type="text" name="usuario" id="usuario" value="<?= htmlspecialchars($usuario, ENT_QUOTES, 'UTF-8')?>">
+            <input type="text" name="usuario" id="usuario">
         </p>
         <p>
             <label for="clave">Clave:</label>
