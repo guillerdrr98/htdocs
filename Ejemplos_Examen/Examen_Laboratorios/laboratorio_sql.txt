@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS laboratorio
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE laboratorio;
+
+CREATE TABLE profesores (
+    id_prof INT(11) AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(20) NOT NULL UNIQUE,
+    clave VARCHAR(20) NOT NULL,
+    departamento VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE reservas (
+    id_reserva INT(11) AUTO_INCREMENT PRIMARY KEY,
+    num_puesto INT(11) NOT NULL,
+    alumno VARCHAR(40) NOT NULL,
+    modulo VARCHAR(20) NOT NULL,
+    id_prof INT(11) NOT NULL,
+    CONSTRAINT fk_reservas_profesor
+        FOREIGN KEY (id_prof) REFERENCES profesores(id_prof)
+);
+
+INSERT INTO profesores (login, clave, departamento) VALUES
+('yolanda', '1234', 'Informática'),
+('miguel', '1234', 'Informática'),
+('carmen', '1234', 'Sistemas'),
+('david', '1234', 'Informática');

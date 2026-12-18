@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS fruteria
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE fruteria;
+
+CREATE TABLE empleados (
+    id_emp INT(11) AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(20) NOT NULL UNIQUE,
+    clave VARCHAR(20) NOT NULL,
+    turno VARCHAR(15) NOT NULL
+);
+
+CREATE TABLE pedidos (
+    id_pedido INT(11) AUTO_INCREMENT PRIMARY KEY,
+    cliente VARCHAR(30) NOT NULL,
+    producto VARCHAR(20) NOT NULL,
+    kilos INT(11) NOT NULL,
+    id_emp INT(11) NOT NULL,
+    CONSTRAINT fk_pedidos_empleados
+        FOREIGN KEY (id_emp) REFERENCES empleados(id_emp)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+INSERT INTO empleados (usuario, clave, turno) VALUES
+('ana', '1234', 'Mañana'),
+('luis', '1234', 'Tarde'),
+('marta', '1234', 'Mañana'),
+('carlos', '1234', 'Noche');
+
+INSERT INTO pedidos (cliente, producto, kilos, id_emp) VALUES
+('Frutería El Sol', 'Manzana', 25, 1),
+('Supermercado Norte', 'Pera', 18, 1),
+('Tienda La Huerta', 'Naranja', 40, 1),
+('Frutería Mar', 'Plátano', 30, 2),
+('Mercado Central', 'Fresa', 15, 2),
+('frutería Pepe', 'Kiwi', 12, 3);

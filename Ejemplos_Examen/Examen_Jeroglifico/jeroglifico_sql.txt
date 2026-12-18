@@ -1,0 +1,31 @@
+CREATE DATABASE IF NOT EXISTS jeroglifico
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE jeroglifico;
+
+CREATE TABLE usuarios (
+    login VARCHAR(20) PRIMARY KEY,
+    clave VARCHAR(40) NOT NULL,
+    nombre VARCHAR(50) NOT NULL,
+    puntos INT NOT NULL DEFAULT 0,
+    intentos_totales INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE retos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    enunciado VARCHAR(120) NOT NULL,
+    solucion VARCHAR(40) NOT NULL,
+    imagenes VARCHAR(120) NOT NULL
+);
+
+INSERT INTO usuarios (login, clave, nombre, puntos, intentos_totales) VALUES
+('ana', '1234', 'Ana García', 12, 4),
+('luis', '1234', 'Luis Pérez', 8, 5),
+('marta', '1234', 'Marta Díaz', 15, 3),
+('pedro', '1234', 'Pedro Sanz', 0, 0);
+
+INSERT INTO retos (enunciado, solucion, imagenes) VALUES
+('Animal doméstico', 'GATO', 'gato1.png,gato2.png,gato3.png'),
+('Estación del año', 'VERANO', 'sol.png,playa.png,ola.png'),
+('Deporte de raqueta', 'TENIS', 'raqueta.png,pelota.png,red.png');

@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS soporte
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE soporte;
+
+CREATE TABLE tecnicos (
+    cod_tecnico INT(11) AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(20) NOT NULL UNIQUE,
+    clave VARCHAR(20) NOT NULL,
+    especialidad VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE incidencias (
+    id_incidencia INT(11) AUTO_INCREMENT PRIMARY KEY,
+    aula VARCHAR(15) NOT NULL,
+    equipo VARCHAR(25) NOT NULL,
+    urgencia INT(11) NOT NULL,
+    cod_tecnico INT(11) NOT NULL,
+    CONSTRAINT fk_incidencias_tecnicos
+        FOREIGN KEY (cod_tecnico) REFERENCES tecnicos(cod_tecnico)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+INSERT INTO tecnicos (login, clave, especialidad) VALUES
+('carlos', '1234', 'Redes'),
+('elena', '1234', 'Hardware'),
+('javier', '1234', 'Sistemas'),
+('lucia', '1234', 'Audiovisual');
+
+INSERT INTO incidencias (aula, equipo, urgencia, cod_tecnico) VALUES
+('Aula 101', 'PC sobremesa Dell', 2, 1),
+('Aula 102', 'Router Cisco', 3, 1),
+('Aula 204', 'Impresora HP Laser', 1, 2),
+('Aula 105', 'Monitor LG 24"', 2, 2),
+('Aula 301', 'Proyector Epson', 3, 4);
