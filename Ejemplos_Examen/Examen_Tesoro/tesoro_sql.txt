@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS tesoro
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE tesoro;
+
+CREATE TABLE exploradores (
+    id_exp INT(11) AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(20) NOT NULL UNIQUE,
+    clave VARCHAR(20) NOT NULL,
+    expediciones INT(11) NOT NULL DEFAULT 0,
+    botin_total INT(11) NOT NULL DEFAULT 0
+);
+
+INSERT INTO exploradores (usuario, clave, expediciones, botin_total) VALUES
+('ana', '1234', 3, 25),
+('carlos', '1234', 2, 16),
+('elena', '1234', 0, 0),
+('lucia', '1234', 4, 34);

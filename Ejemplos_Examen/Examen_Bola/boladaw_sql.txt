@@ -1,0 +1,32 @@
+CREATE DATABASE IF NOT EXISTS boladaw
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE boladaw;
+
+CREATE TABLE jugadores (
+    id_jugador INT(11) AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(20) NOT NULL UNIQUE,
+    clave VARCHAR(20) NOT NULL,
+    apodo VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE partidas (
+    id_partida INT(11) AUTO_INCREMENT PRIMARY KEY,
+    num_casillas INT(11) NOT NULL,
+    intentos_usados INT(11) NOT NULL,
+    encontrada TINYINT(1) NOT NULL,
+    id_jugador INT(11) NOT NULL,
+    CONSTRAINT fk_partidas_jugador
+        FOREIGN KEY (id_jugador) REFERENCES jugadores(id_jugador)
+);
+
+INSERT INTO jugadores (login, clave, apodo) VALUES
+('ana', '1234', 'AnaBola'),
+('carlos', '1234', 'CarlosPro'),
+('lucia', '1234', 'LuciaDAW');
+
+INSERT INTO partidas (num_casillas, intentos_usados, encontrada, id_jugador) VALUES
+(6, 2, 1, 1),
+(6, 4, 1, 1),
+(8, 3, 1, 2);
