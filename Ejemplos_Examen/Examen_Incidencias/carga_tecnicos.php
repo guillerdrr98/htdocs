@@ -86,7 +86,7 @@
 
     <div class="enlaces">
         <a href="seleccion_equipos.php">Abrir otro parte</a>
-        <a href="logout.php">Cambiar de técnico (Volver al login)</a>
+        <a href="login.php">Cambiar de técnico (Volver al login)</a>
     </div>
 </body>
 </html>
