@@ -101,6 +101,7 @@
 
     <div class="enlaces">
         <a href="tablero.php">Nueva expedición</a>
+        <a href="index.php">Cerrar sesión</a>
     </div>
 </body>
 </html>
