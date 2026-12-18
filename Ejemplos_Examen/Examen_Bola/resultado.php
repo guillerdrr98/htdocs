@@ -81,7 +81,7 @@
             <?php
             $fueAbierta = in_array($i, $descubiertas, true);
             $esBola     = ($valor === 'bola');
-            $img        = $esBola ? 'img/bola.png' : 'img/blank.png';
+            $img        = $esBola ? 'img/bola.png' : 'img/blank.jpg';
 
             $clases = 'casilla';
             if ($esBola) {
