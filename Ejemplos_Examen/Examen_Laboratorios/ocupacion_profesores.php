@@ -102,7 +102,7 @@
 
     <div class="enlaces">
         <a href="mapa_aula.php">Volver al mapa del aula</a>
-        <a href="logout.php">Cerrar sesión</a>
+        <a href="index.php">Cerrar sesión</a>
     </div>
 </body>
 </html>
