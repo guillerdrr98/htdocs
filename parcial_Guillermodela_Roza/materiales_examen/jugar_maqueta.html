@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  MAQUETA ESTÁTICA DE jugar.php (solo como referencia de diseño).
+  En jugar.php:
+   - El nombre del usuario (de la sesión), la ronda, las jugadas, el resultado y el marcador se generan con PHP.
+   - Las tres opciones del formulario se han de generar con un bucle foreach
+     a partir de un array asociativo (no se admite copiar estas tres opciones a mano).
+   - El estado de la partida se variables de sesion.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Piedra, papel o tijera - Partida</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .ronda { color: #1565c0; font-weight: bold; }
+        .opcion { display: inline-block; text-align: center; margin-right: 40px; }
+        .opcion img, .jugada img { width: 100px; height: 100px; }
+        .jugada { display: inline-block; text-align: center; margin-right: 20px; }
+        .gana { color: #2e7d32; } .pierde { color: #c62828; } .empate { color: #ef6c00; }
+    </style>
+</head>
+<body>
+    <h1>Bienvenido/a, Ana García</h1>
+    <p class="ronda">Ronda 4 de 5</p>
+
+    <form method="post" action="jugar.php">
+        <p>Elige tu jugada:</p>
+        <div class="opcion">
+            <img src="img/piedra.png" alt="piedra"><br>
+            <input type="radio" name="jugada" value="piedra" id="piedra"> <label for="piedra">Piedra</label>
+        </div>
+        <div class="opcion">
+            <img src="img/papel.png" alt="papel"><br>
+            <input type="radio" name="jugada" value="papel" id="papel"> <label for="papel">Papel</label>
+        </div>
+        <div class="opcion">
+            <img src="img/tijera.png" alt="tijera"><br>
+            <input type="radio" name="jugada" value="tijera" id="tijera"> <label for="tijera">Tijera</label>
+        </div>
+        <!-- Campos ocultos con el estado de la partida -->
+        <p><input type="submit" name="jugar" value="JUGAR"></p>
+    </form>
+
+    <hr>
+    <h3>Última ronda:</h3>
+    <div class="jugada">Tú<br><img src="img/papel.png" alt="papel"></div>
+    <div class="jugada"><strong>vs</strong></div>
+    <div class="jugada">Máquina<br><img src="img/piedra.png" alt="piedra"></div>
+    <h2 class="gana">¡GANAS la ronda!</h2>
+
+    <p><strong>Marcador:</strong> Ganadas 2 · Empatadas 1 · Perdidas 0</p>
+</body>
+</html>
